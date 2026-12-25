@@ -114,9 +114,16 @@ body { font-size: 16px; line-height: 1.55; font-variant-numeric: tabular-nums; o
 /* Below the charts */
 .foot section { border-top: 1px solid var(--hairline); margin-top: 44px; padding-top: 32px; scroll-margin-top: 60px; }
 .foot h2 { font-size: 21px; max-width: none; margin: 0 0 12px; }
-.prose p, .sources > p { max-width: 78ch; margin: 0 0 12px; }
+.prose p, .sources > p { margin: 0 0 12px; }
 .prose p:last-child { margin-bottom: 0; }
 .prose strong { font-weight: 600; }
+/* The first two sections sit side by side, which fills the width and keeps the lines short enough to read. */
+@media (min-width: 901px) {
+  .foot { display: grid; grid-template-columns: 1fr 1fr; column-gap: 56px; }
+  .foot section { grid-column: 1 / -1; }
+  .foot #about { grid-column: 1; }
+  .foot #left-out { grid-column: 2; }
+}
 .src-table { width: 100%; border-collapse: collapse; margin: 18px 0 0; font-size: 14.5px; line-height: 1.45; }
 .src-table th, .src-table td { text-align: left; padding: 8px 18px 8px 0; border-bottom: 1px solid var(--hairline); vertical-align: top; }
 .src-table th { font-weight: 600; color: var(--muted); font-size: 13.5px; }
