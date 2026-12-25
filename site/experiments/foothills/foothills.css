@@ -29,9 +29,8 @@ body { font-size: 16px; line-height: 1.55; font-variant-numeric: tabular-nums; o
 .time { position: sticky; top: 0; z-index: 5; background: var(--paper); border-block: 1px solid var(--hairline); }
 .time .shell { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 22px; min-height: 54px; }
 .time button { font: inherit; font-size: 15px; color: var(--accent); background: none; border: 0; padding: 0; min-height: 40px; cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }
-.time button[aria-pressed="true"] { color: var(--ink); font-weight: 600; }
 /* A thin line and a small handle. The input stays 36px tall, so it is still easy to grab. */
-.time input { --p: 1; --fill: calc(7px + var(--p) * (100% - 14px)); flex: 1 1 200px; appearance: none; -webkit-appearance: none; background: none; height: 36px; max-width: 640px; margin: 0; cursor: pointer; }
+.time input { --p: 1; --fill: calc(7px + var(--p) * (100% - 14px)); flex: 1 1 200px; appearance: none; -webkit-appearance: none; background: none; height: 36px; margin: 0; cursor: pointer; }
 .time input::-webkit-slider-runnable-track { height: 2px; border-radius: 2px; background: linear-gradient(90deg, var(--accent) var(--fill), var(--faint) var(--fill)); }
 .time input::-moz-range-track { height: 2px; border-radius: 2px; background: var(--faint); }
 .time input::-moz-range-progress { height: 2px; border-radius: 2px; background: var(--accent); }
@@ -39,7 +38,6 @@ body { font-size: 16px; line-height: 1.55; font-variant-numeric: tabular-nums; o
 .time input::-moz-range-thumb { width: 14px; height: 14px; border: 0; border-radius: 50%; background: var(--accent); }
 .time input:focus-visible { outline: 2px solid var(--accent); outline-offset: 0; border-radius: 6px; }
 .time .when { font-size: 18px; font-weight: 600; min-width: 7.2em; }
-.rng { display: flex; gap: 16px; }
 
 /* What to do, right above the things to do it to */
 .do { margin: 0; padding-top: 18px; color: var(--muted); }
@@ -136,7 +134,7 @@ body { font-size: 16px; line-height: 1.55; font-variant-numeric: tabular-nums; o
   .th, .tr { grid-template-columns: minmax(150px, 1.2fr) minmax(130px, 1.3fr) 100px 72px 88px; }
   .th > *:nth-child(n+6), .tr > *:nth-child(n+6) { display: none; }
 }
-@media (max-width: 900px) { .time input { order: 9; flex-basis: 100%; max-width: none; } }
+@media (max-width: 900px) { .time input { order: 9; flex-basis: 100%; } }
 @media (max-width: 640px) {
   body { font-size: 16px; }
   .mast { padding-block: 22px 18px; }

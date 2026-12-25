@@ -62,7 +62,8 @@ C('grid','Carbon in each unit of electricity','Grams of CO₂ equivalent per kWh
 C('pm','Fine particles in the air','PM2.5 an average person breathes, micrograms per cubic metre, world',n(1),'World Bank',WB+'EN.ATM.PM25.MC.M3','y',{no:1})]}];
 const dec=s=>{const d=new Date(s+'T00:00Z'),y=d.getUTCFullYear();return y+(d-Date.UTC(y,0,1))/864e5/365.25},END=Math.max(dec(D.refreshed),...G.flatMap(g=>g.cs).filter(c=>c.p!='y').map(c=>S[c.k].at(-1)[0])),LAST=Math.floor(END)+1,GPT=2022.912;
 const $=i=>document.getElementById(i);
-let t0=2019,t=END,open=-1,live=[],timer=0;
+const t0=2019; // where every chart and the date bar start
+let t=END,open=-1,live=[],timer=0;
 const mon=(x,full)=>new Date(Date.UTC(Math.floor(x),0,1)+Math.round((x%1)*365.25)*864e5).toLocaleString('en-GB',{month:full?'long':'short',year:'numeric',timeZone:'UTC'}).replace('Sept ','Sep ');
 const per=(c,x)=>(c.est&&x>=c.est?'estimate for ':'')+(c.p=='y'?Math.floor(x):c.p=='q'?'Q'+(Math.floor((x%1)*4)+1)+' '+Math.floor(x):mon(x));
 // latest reading at or before a date; annual figures count from the start of their year
@@ -107,7 +108,7 @@ function plot(svg,c,h,o={}){
  let ax='';
  if(!o.bare){const mid=(lo+top)/2;ax='<line class="g" x1="'+L+'" x2="'+(w-R)+'" y1="'+Y(top)+'" y2="'+Y(top)+'"/>'+(o.big?'<line class="g" x1="'+L+'" x2="'+(w-R)+'" y1="'+Y(mid)+'" y2="'+Y(mid)+'"/><text x="'+(L-7)+'" y="'+(Y(mid)+4)+'" text-anchor="end">'+tick(mid)+'</text>':'')+
  '<text x="'+(L-5)+'" y="'+(Y(top)+4)+'" text-anchor="end">'+tick(top)+'</text><text x="'+(L-5)+'" y="'+(Y(lo)+1)+'" text-anchor="end">'+lo+'</text>';
- const ys=t0<2010?[2005,2015,2025]:t0<2022?[2019,2022,2025]:[2023,2025];if(o.big&&w>420){ys.length=0;for(let y=Math.ceil(t0);y<LAST;y+=t0<2010?5:1)ys.push(y)}
+ const ys=[2019,2022,2025];if(o.big&&w>420){ys.length=0;for(let y=Math.ceil(t0);y<LAST;y++)ys.push(y)}
  ax+=ys.map(y=>'<text x="'+X(y)+'" y="'+(h-3)+'"'+(y-t0<.5?'':' text-anchor="middle"')+'>'+y+'</text>').join('')}
  svg.setAttribute('height',h);svg.setAttribute('viewBox','0 0 '+w+' '+h);
  svg.innerHTML=ax+(o.bare&&!o.zero?'':'<line class="z" x1="'+L+'" x2="'+(w-R)+'" y1="'+Y(lo)+'" y2="'+Y(lo)+'"/>')+'<line class="ev" x1="'+X(GPT)+'" x2="'+X(GPT)+'" y1="'+(o.full?0:T-4)+'" y2="'+(o.full?h:h-B)+'"/>'+(o.big?'<text x="'+(X(GPT)+5)+'" y="'+(T+8)+'">ChatGPT launch</text>':'')+line+'<line class="cu" y1="'+(o.full?0:T-6)+'" y2="'+(o.full?h:h-B)+'"/><circle class="d" r="'+(o.big?5:3.6)+'"/>';
@@ -144,7 +145,7 @@ function table(){const key=x=>'<div class="key"><b>'+x+'</b> 1% a year or less <
  (g.more?'<p class="sub more">'+g.more+'</p>':'')+
  '<p class="note">'+(g.id=='ability'?'Epoch\u2019s overall index starts at 100 and has no true zero, so it has no percentage speed and stays uncoloured. The other lines start from zero.':'Every line starts from zero.')+' The first year of a line is dotted, because there is no earlier year to compare it with. On a wide screen, the last column compares the latest two years: faster and slower mean at least 15% more or less change, and reversed means the direction flipped. Unclear means the latest reading is too rough to say. Measure names link to their sources. Every chart here updates unless it says otherwise beside its name.</p>';
  V.querySelectorAll('.tr').forEach(e=>{chart(e,find(e.dataset.k),84,{bare:1,full:1,heat:1});const r=live.at(-1);r.nw=e.querySelector('.nw');r.pd=e.querySelector('.pd')})}
-const years=()=>{const s=$('yrs');if(!s||!s.clientWidth)return;const w=s.clientWidth,step=t0<2010?5:Math.max(1,Math.ceil(38*(LAST-t0)/w));let h='';for(let y=Math.ceil(t0);y<LAST;y+=step){const x=3+(y-t0)/(LAST-t0)*(w-9);h+='<text x="'+x+'" y="13"'+(y-t0<.5?'':' text-anchor="middle"')+'>'+y+'</text>'}s.innerHTML=h};
+const years=()=>{const s=$('yrs');if(!s||!s.clientWidth)return;const w=s.clientWidth,step=Math.max(1,Math.ceil(38*(LAST-t0)/w));let h='';for(let y=Math.ceil(t0);y<LAST;y+=step){const x=3+(y-t0)/(LAST-t0)*(w-9);h+='<text x="'+x+'" y="13"'+(y-t0<.5?'':' text-anchor="middle"')+'>'+y+'</text>'}s.innerHTML=h};
 const draw=()=>{years();for(const r of live)r.up=plot(r.svg,r.c,r.h,r.o);tickAll()};
 function tickAll(){$('when').textContent=t>=END-.01?'Latest':mon(t);$('slide').value=t;$('slide').style.setProperty('--p',(t-t0)/(END-t0));$('slide').setAttribute('aria-valuetext',$('when').textContent);$('now').hidden=t>=END-.01;
  document.querySelectorAll('.ticks i').forEach(e=>{const c=find(e.dataset.k),x=Math.min(t,S[c.k].at(-1)[0]),z=t<S[c.k][0][0]?null:speed(c,x);e.className=z==null?'none':'';e.style.setProperty('--c',tint(z))});
@@ -164,12 +165,11 @@ $('v-table').addEventListener('pointerover',e=>{const b=e.target.closest('.ticks
 $('v-table').addEventListener('pointerleave',untip);addEventListener('scroll',untip,{passive:true});addEventListener('hashchange',untip);
 let raf=0;function set(x){t=Math.min(END,x);if(!raf)raf=requestAnimationFrame(()=>{raf=0;tickAll()})}
 function stop(){clearInterval(timer);timer=0;$('play').textContent='Play from the start'}
-function show(){live=[];$('intro').hidden=open>=0;document.title=(open<0?'':G[open].nm+' · ')+'Foothills';$('slide').min=t0;$('slide').max=END;document.querySelectorAll('[data-r]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.r==t0));
+function show(){live=[];$('intro').hidden=open>=0;document.title=(open<0?'':G[open].nm+' · ')+'Foothills';$('slide').min=t0;$('slide').max=END;
  table();draw()}
 $('slide').addEventListener('input',e=>{stop();set(+e.target.value)});
 $('now').onclick=()=>{stop();set(END)};
-$('play').onclick=()=>{if(timer)return stop();$('play').textContent='Pause';t=t0;timer=setInterval(()=>{if(t>=END-.02){stop();set(END)}else set(t+1/12)},t0<2010?45:90)};
-document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{stop();t0=+b.dataset.r;if(t<t0)t=END;show()});
+$('play').onclick=()=>{if(timer)return stop();$('play').textContent='Pause';t=t0;timer=setInterval(()=>{if(t>=END-.02){stop();set(END)}else set(t+1/12)},90)};
 let homeY=0;
 // links to the sections below the charts (#about, #sources) just scroll there
 const aside=()=>location.hash.length>1&&location.hash!='#all'&&!G.some(g=>'#'+g.id==location.hash);
