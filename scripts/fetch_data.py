@@ -10,7 +10,7 @@ look wrong, the last good figures stay and the page says so.
 
 Exit code 0: everything refreshed. 2: some sources failed and older figures were kept.
 """
-import csv, datetime, io, json, math, pathlib, statistics, subprocess, sys, threading, time, urllib.request, zipfile
+import csv, datetime, io, json, math, pathlib, re, statistics, subprocess, sys, threading, time, urllib.request, zipfile
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 
@@ -180,6 +180,27 @@ def papers():
     return [[mid(k), b / a * 100] for k, (a, b) in sorted(n.items()) if a > 500]
 
 
+# ---- METR
+# METR measures task length in occasional reports, not a feed. When a new report comes out, change this address and,
+# if its chart data has a new name, that too. The older test ended in April 2026 and its figures can't be joined to these.
+METR = 'https://metr.org/blog/2026-11-20-q4-2026-capability-update/'
+
+
+def metr_rows():
+    """Each model's task length in minutes, with METR's 95% range, from the data behind the report's main chart."""
+    link = re.search(r'href="(/assets/[\w./-]+\.json)" download="headline-panel2\.json"', get(METR).decode())
+    if not link:
+        raise ValueError('METR\u2019s report no longer links its chart data')
+    panel = json.loads(get('https://metr.org' + link[1]))['panels'][0]
+    if panel['y']['unit'] != 'minutes' or not panel['y']['label'].startswith('50%'):
+        raise ValueError('METR\u2019s chart data now measures something else')
+    return next(t['rows'] for t in panel['tables'] if t['name'] == 'models')
+
+
+def task_length():
+    return record((r['released'], r['horizon_minutes'] / 60) for r in metr_rows())
+
+
 # ---- other publishers
 def world_bank(code):
     data = json.loads(get(f'https://api.worldbank.org/v2/country/WLD/indicator/{code}?format=json&per_page=200'))[1]
@@ -286,7 +307,7 @@ def online():
 # key: (how to get it, lowest and highest sensible value)
 MEASURES = {
     'eci': (lambda: record((r['date'], float(r['eci'])) for r in eci_rows()), 100, 400),
-    'horizon': (lambda: benchmark('metr_time_horizons_external.csv', 'Time horizon', 1 / 60), 0, 1e5),
+    'task': (task_length, 0, 1e5),
     'rli': (freelance, 0, 100),
     'fm': (lambda: benchmark('frontiermath_tiers_1_3_v2.csv', 'mean_score'), 0, 100),
     'arc2': (lambda: benchmark('arc_agi_2_external.csv', 'Score'), 0, 100),
@@ -311,7 +332,7 @@ MEASURES = {
 }
 
 
-RECORDS = {'eci', 'horizon', 'rli', 'fm', 'arc2', 'train'}  # best so far, so big jumps are normal
+RECORDS = {'eci', 'task', 'rli', 'fm', 'arc2', 'train'}  # best so far, so big jumps are normal
 GROWS = {'chips', 'train'}  # running totals and records: these can't fall
 
 
@@ -381,6 +402,9 @@ def pull(store, accept=()):
     if 'gap' not in kept:
         surveyed = max(y for y, _, kind in gap_rows() if kind == 'actual')
         meta['nowcast'] = min((y for y, _, _ in gap_rows() if y > surveyed), default=9999)
+    if 'task' not in kept:
+        best = max(metr_rows(), key=lambda r: r['horizon_minutes'])
+        meta['task'] = {'low': best['horizon_minutes_low_95'] / 60, 'high': best['horizon_minutes_high_95'] / 60, 'report': METR.split('/')[-2][:10]}
     if 'online' not in kept:
         last = int(store['online']['points'][-1][0])
         meta['typed'] = last if last > int(world_bank('IT.NET.USER.ZS')[-1][0]) else 0
@@ -391,6 +415,7 @@ def main():
     DATA.mkdir(exist_ok=True)
     f = DATA / 'foothills.json'
     store = json.loads(f.read_text()) if f.exists() else {}
+    store = {k: v for k, v in store.items() if k == '_' or k in MEASURES}  # drop measures we no longer show
     accept = [k for a in sys.argv[1:] if a.startswith('--accept=') for k in a[9:].split(',') if k]
     if set(accept) - set(MEASURES):
         raise SystemExit('unknown measure in --accept')

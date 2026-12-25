@@ -18,8 +18,8 @@ CC4 = '<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>'
 SOURCES = [
     ('Epoch AI', 'https://epoch.ai/data', 'Ability index, FrontierMath scores (OpenAI commissioned that test and has seen most of its problems), chips and their owners, data centres, company sales, training runs, AI use in papers', CC4 + '. Credit Epoch AI',
      {'eci': ('Ability index', 'm'), 'chips': ('Chips', 'm'), 'top1': ('Chip owners', 'm'), 'rev': ('Company sales', 'm'), 'aiack': ('Papers', 'm')}),
-    ('METR', 'https://metr.org/time-horizons/', 'Longest software task AI can finish. We take it from Epoch AI’s copy', CC4 + '. Credit METR',
-     {'horizon': ('Task length', 'm')}),
+    ('METR', 'https://metr.org/blog/2026-11-20-q4-2026-capability-update/', 'Longest software task AI can finish, on its two test sets combined, from its report of November 2026', 'No licence stated for these figures. Quoted with credit: Kinniment and others, 2026',
+     {'task': ('Task length', 'm')}),
     ('ARC Prize', 'https://arcprize.org/leaderboard', 'Best ARC-AGI-2 score. We take it from Epoch AI’s copy', '<a href="https://arcprize.org/terms">Site terms</a>: personal, non-commercial use. Quoted with credit',
      {'arc2': ('Best score', 'm')}),
     ('Center for AI Safety and Scale AI', 'https://www.remotelabor.ai/', 'Best Remote Labor Index score, from its own leaderboard; earlier scores from Epoch AI’s copy', 'No licence stated for the scores. Quoted with credit: <a href="https://arxiv.org/abs/2510.26787">Mazeika and others, 2025</a>',
@@ -54,7 +54,7 @@ def value(s, x):
 
 
 # Records (best score so far) are compared from today, so a record that stops moving stops counting as growth.
-# METR's test has stopped, so its last reading stands for itself. foothills.js uses the same rule.
+# METR reports only now and then, so its last reading stands for itself until the next report. foothills.js uses the same rule.
 RECORDS = {'eci', 'rli', 'fm', 'arc2', 'train'}
 
 
@@ -63,7 +63,7 @@ def pair(S, k):
     s = S[k]
     if k in RECORDS:
         return s[-1][1], value(s, max(NOW, s[-1][0]) - 1)
-    return s[-1][1], value(s, s[-1][0] - (1 if k == 'horizon' else .97))
+    return s[-1][1], value(s, s[-1][0] - (1 if k == 'task' else .97))
 
 
 def quick(s, up):
@@ -85,7 +85,7 @@ def judge(S, owners):
     five = ((c[-1][1] / value(c, c[-1][0] - 5)) ** .2 - 1) * 100
     need = ((4000 / c[-1][1]) ** (1 / (2035 - latest)) - 1) * 100
     facts = {
-        'ability': {'every test is up on a year ago': all(up(k) for k in ('eci', 'rli', 'fm', 'arc2', 'horizon')),
+        'ability': {'every test is up on a year ago': all(up(k) for k in ('eci', 'rli', 'fm', 'arc2', 'task')),
                     'maths and puzzles are both near 100%': S['fm'][-1][1] >= 90 and S['arc2'][-1][1] >= 90,
                     'freelance projects are well behind them': S['rli'][-1][1] < 70},
         'inputs': {'computing power and sales grew by at least half in a year': ratio('chips') >= 1.5 and ratio('rev') >= 1.5,
@@ -149,7 +149,7 @@ def main():
     state = {k: {'on': v['pulled'], 'failed': 'error' in v} for k, v in store.items()}
     verdict = judge(S, meta['owners'])
     data = json.dumps({'S': S, 'state': state, 'verdict': {g: {'broken': bool(v['broken']), 'met': v['met']} for g, v in verdict.items()},
-                       'refreshed': meta['refreshed'], 'owner': meta['owners'][-1][1], 'nowcast': meta['nowcast'], 'typed': meta['typed']}, separators=(',', ':')).replace('<', '\\u003c')
+                       'refreshed': meta['refreshed'], 'owner': meta['owners'][-1][1], 'nowcast': meta['nowcast'], 'typed': meta['typed'], 'task': meta['task']}, separators=(',', ':')).replace('<', '\\u003c')
     fetched = datetime.datetime.fromisoformat(meta['fetched'])
     c, people = S['cleanpc'], S['online'][-1]
     fill = {

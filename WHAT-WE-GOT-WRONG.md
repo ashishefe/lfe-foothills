@@ -1,6 +1,6 @@
 # What we got wrong
 
-Every error below was in a working draft of this page in December 2026. Two independent AI reviewers, who had not built it, caught them: one checked the figures against the sources, the other tried to break the code. They are here because how a mistake was caught teaches more than the finished page.
+Except where it says otherwise, every error below was in a working draft of this page in December 2026. Two independent AI reviewers, who had not built it, caught them: one checked the figures against the sources, the other tried to break the code. They are here because how a mistake was caught teaches more than the finished page.
 
 ## Claims
 
@@ -12,7 +12,9 @@ Every error below was in a working draft of this page in December 2026. Two inde
 
 **"Google alone owns about 25%."** True of December 2025, and written as if it were true today. The month is now in the headline.
 
-**"17.4 hours."** METR says its test can't measure tasks above 16 hours reliably. The page now says "over 16 h".
+**"Stopped: nothing new since April 2026."** This one went live. METR had closed its old test of how long a task AI can finish, and we took that as the end of the measure. It had published a harder replacement five weeks earlier. A reader saw one line ending before the others and asked why. *Lesson: when a source stops, look for what replaced it.*
+
+**"17.4 hours."** METR says its test can't measure tasks above 16 hours reliably. We changed it to "over 16 h", and later moved to the harder test.
 
 **"The one projection on the page."** There were two. One was our own.
 

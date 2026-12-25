@@ -33,17 +33,18 @@ The menu links lead to the rest of the LFE site, so they only work there.
 
 The page has the full table: every source, what we take, its latest date and its terms. The data stays with its publishers, so this repository holds the code that fetches it, not copies. The one exception is `scripts/us-life-table-2024.csv`, from the CDC's [National Vital Statistics Reports 75-05](https://www.cdc.gov/nchs/data/nvsr/nvsr75/nvsr75-05.pdf), which is in the public domain.
 
-Three to watch if you reuse this:
+Four to watch if you reuse this:
 
 - **ITU** (people online): its data is CC BY-NC-SA 3.0 IGO, so not for commercial use.
 - **ARC Prize** and the **Remote Labor Index**: we found no open licence for the scores, which come mostly from Epoch AI's copies. ARC Prize's site terms allow personal, non-commercial use. Ask them before you republish the full series.
+- **METR** (task length): we found no licence for the figures in its November 2026 report, so we quote them with credit.
 - **WHO** (healthy years at 60): its terms allow public health use, with credit.
 
 ## Do better
 
 - **Outside testing of AI.** Nobody we found counts how many new AI systems outsiders test before release. A careful hand count would be new.
 - **Work beyond the US.** Four of the five work measures are American.
-- **Task length.** METR's series stopped in April 2026. Find or build a successor.
+- **Task length.** METR publishes it in occasional reports, so someone has to point `METR` in `scripts/fetch_data.py` at each new one. Find a feed.
 - **People online.** The latest ITU figure is typed in each November, until the World Bank's copy catches up. Find a feed.
 - **WHO's data service** is marked for closure. Move the healthy-years figure to its replacement.
 - **Uncertainty.** Several figures are estimates with wide ranges, and the charts do not show them.
