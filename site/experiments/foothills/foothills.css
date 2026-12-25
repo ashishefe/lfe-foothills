@@ -50,9 +50,11 @@ body { font-size: 16px; line-height: 1.55; font-variant-numeric: tabular-nums; o
 .ticks i { height: 14px; background: var(--c); position: relative; }
 /* a taller target than the brick itself, so the pop-up is easy to reach */
 .ticks i::after { content: ""; position: absolute; inset: -14px -3px; }
-.brick-tip { position: fixed; z-index: 60; max-width: min(300px, calc(100vw - 16px)); padding: 8px 12px; background: var(--ink); color: var(--paper); font-size: 14px; line-height: 1.35; pointer-events: none; }
+.brick-tip { position: fixed; z-index: 60; width: min(320px, calc(100vw - 16px)); padding: 10px 14px; background: var(--paper); color: var(--ink); border: 1px solid var(--muted); font-size: 14px; line-height: 1.35; pointer-events: none; }
 .brick-tip b, .brick-tip span { display: block; }
 .brick-tip b { font-weight: 600; }
+.brick-tip svg { margin-top: 8px; }
+.brick-tip text { font: 13px var(--serif); fill: var(--muted); }
 .ticks i.none { background: none; border: 1px dashed var(--muted); }
 .hn { color: var(--accent); }
 .warn { color: var(--ink); font-weight: 600; }

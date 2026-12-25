@@ -150,14 +150,15 @@ function tickAll(){$('when').textContent=t>=END-.01?'Latest':mon(t);$('slide').v
  document.querySelectorAll('.ticks i').forEach(e=>{const c=find(e.dataset.k),x=Math.min(t,S[c.k].at(-1)[0]),z=t<S[c.k][0][0]?null:speed(c,x);e.className=z==null?'none':'';e.style.setProperty('--c',tint(z))});
  for(const r of live){r.up&&r.up();const p=read(r.c,t),tx=p?r.c.f(p[1]):'no data yet';
     if(r.nw){r.nw.textContent=p?tx:'–';r.nw.insertAdjacentHTML('beforeend','<small>'+(p?r.c.p=='y'?Math.floor(p[0]):per(r.c,p[0]).replace('estimate for ',''):'')+'</small>');r.pd.textContent=p?(r.c.p=='y'?Math.floor(p[0]):r.c.p=='q'?per(r.c,p[0]):mon(p[0])):''}}}
-// hovering a brick names its measure, with the figure on the chosen date and, at the latest date, the year's change
-const tip=document.createElement('div');tip.className='brick-tip';tip.hidden=true;tip.setAttribute('aria-hidden','true');document.body.append(tip);
+// hovering a brick names its measure and draws its chart, with the figure on the chosen date and, at the latest date, the year's change
+const tip=document.createElement('div');tip.className='brick-tip c';tip.hidden=true;tip.setAttribute('aria-hidden','true');document.body.append(tip);
 // units for figures that carry none in the table, where the line under the name gives them
 const UNIT={eci:' on Epoch\u2019s index',chips:' H100 chips\u2019 worth',train:' trillion trillion calculations',cleanpc:' kWh a year',solar:' TWh a year',prod:' (2017 = 100)',lab:' (2017 = 100)',soft:' (Feb 2020 = 100)',opengap:' points on Epoch\u2019s index',life:' years',hale:' years',u5:' per 1,000 births',old75:' per 1,000 people',co2:' billion tonnes',grid:' g of CO₂ per kWh',pm:' µg per cubic metre'};
 const untip=()=>{tip.hidden=true};
 $('v-table').addEventListener('pointerover',e=>{const b=e.target.closest('.ticks i');if(!b||e.pointerType=='touch')return untip();
  const c=find(b.dataset.k),p=read(c,t),d=t>=END-.01?dtx(c,pace(c).a):'';
- tip.innerHTML='<b>'+esc(c.t)+'</b><span>'+(p?c.f(p[1])+(UNIT[c.k]||'')+', '+per(c,p[0])+(d?'</span><span>'+d+' in a year':''):'No data yet')+'</span>';tip.hidden=false;
+ tip.innerHTML='<b>'+esc(c.t)+'</b><span>'+(p?c.f(p[1])+(UNIT[c.k]||'')+', '+per(c,p[0])+(d?'</span><span>'+d+' in a year':''):'No data yet')+'</span><svg></svg>';tip.hidden=false;
+ plot(tip.querySelector('svg'),c,118,{heat:1})();
  const r=b.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight;
  tip.style.left=Math.max(8,Math.min(document.documentElement.clientWidth-w-8,r.left+r.width/2-w/2))+'px';tip.style.top=(r.top-h-9<4?r.bottom+9:r.top-h-9)+'px'});
 $('v-table').addEventListener('pointerleave',untip);addEventListener('scroll',untip,{passive:true});addEventListener('hashchange',untip);
