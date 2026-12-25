@@ -78,6 +78,21 @@ body { font-size: 16px; line-height: 1.55; font-variant-numeric: tabular-nums; o
 .note { padding-top: 14px; font-size: 14.5px; color: var(--muted); max-width: 88ch; margin: 0; }
 .note b { color: var(--ink); font-weight: 600; }
 
+/* On wide screens the headlines run down two columns, each with its pills underneath. The note about updates takes the eighth place. */
+@media (min-width: 901px) {
+  .heads { display: grid; grid-auto-flow: column; grid-template: repeat(4, auto) / 1fr 1fr; column-gap: 56px; }
+  .heads a { grid-template: 1fr auto / auto minmax(0, 1fr) auto; gap: 8px 14px; padding: 12px 0; min-height: 0; }
+  .heads a:nth-child(5) { border-top: 1px solid var(--hairline); }
+  .heads b { grid-column: 1 / -1; align-self: start; font-size: 15px; line-height: 1.35; }
+  .heads small { font-size: 13px; }
+  .heads .go { font-size: 13.5px; }
+  .heads .ticks { grid-template-columns: repeat(5, 30px); gap: 4px; }
+  .heads .ticks i { height: 8px; }
+  .heads .ticks i::after { inset: -12px -2px; }
+  .heads .note { font-size: 13px; line-height: 1.45; padding-top: 12px; }
+  .heads .note b { grid-column: auto; font-size: inherit; line-height: inherit; }
+}
+
 /* One headline and its charts */
 .back { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; margin-top: 8px; color: var(--accent); text-decoration: none; }
 .back span { text-decoration: underline; text-underline-offset: 4px; }
@@ -137,8 +152,8 @@ body { font-size: 16px; line-height: 1.55; font-variant-numeric: tabular-nums; o
 .sketch-footer a { text-underline-offset: 3px; padding-block: 5px; }
 .sketch-footer p { font-size: 12px; margin: 10px 0 0; }
 
+@media (max-width: 900px) { .heads a { grid-template-columns: minmax(0, 1fr) 200px 120px 70px; gap: 0 18px; } }
 @media (max-width: 1180px) {
-  .heads a { grid-template-columns: minmax(0, 1fr) 200px 120px 70px; gap: 0 18px; }
   .th, .tr { grid-template-columns: minmax(150px, 1.2fr) minmax(130px, 1.3fr) 100px 72px 88px; }
   .th > *:nth-child(n+6), .tr > *:nth-child(n+6) { display: none; }
 }
