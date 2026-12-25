@@ -13,8 +13,8 @@ body { font-size: 16px; line-height: 1.55; font-variant-numeric: tabular-nums; o
 #dash *, .foot * { min-width: 0; }
 
 .mast { padding: 30px 0 22px; }
-.mast h1 { font-size: clamp(31px, 3.7vw, 44px); max-width: none; line-height: 1.07; letter-spacing: -.025em; }
-.intro { font-size: clamp(17px, 1.5vw, 19px); line-height: 1.45; margin: 13px 0 0; color: var(--muted); max-width: 62ch; }
+.mast h1 { font-size: clamp(31px, 3.2vw, 38px); max-width: none; line-height: 1.07; letter-spacing: -.025em; }
+.intro { font-size: 17px; line-height: 1.45; margin: 13px 0 0; color: var(--muted); max-width: 62ch; }
 .intro strong { color: var(--ink); font-weight: 600; }
 .lede { margin: 12px 0 0; max-width: 78ch; }
 .lede a, .sub a, .prose a, .sources a, .more a { color: var(--accent); text-underline-offset: 3px; }
@@ -42,7 +42,7 @@ body { font-size: 16px; line-height: 1.55; font-variant-numeric: tabular-nums; o
 .heads { padding-top: 10px; }
 .heads a { display: grid; grid-template-columns: minmax(0, 1fr) 280px 160px 22px; gap: 0 28px; align-items: center; min-height: 62px; padding: 10px 0; border-bottom: 1px solid var(--hairline); text-decoration: none; }
 .heads a:first-child { border-top: 1px solid var(--hairline); }
-.heads b { font-size: 18px; line-height: 1.32; font-weight: 600; text-wrap: pretty; }
+.heads b { font-size: 17px; line-height: 1.32; font-weight: 600; text-wrap: pretty; }
 .heads a:hover b { color: var(--accent); }
 .heads small { font-size: 14px; line-height: 1.35; color: var(--muted); }
 .heads .go { font-size: 19px; color: var(--accent); }
