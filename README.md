@@ -25,6 +25,8 @@ The menu links lead to the rest of the LFE site, so they only work there.
 - `REWRITE` when the words may no longer be true. The page marks that headline as under review.
 - `MIND` when the test that would change our mind has been met.
 
+The reading list beside the title is chosen by a person, not a script. To change it, edit the list in `scripts/page.html`.
+
 `scripts/yardstick.py` works out the life-expectancy sums under Human life from the CDC's 2024 US life table. They are typed into `foothills.js`, so rerun it when a new table comes out.
 
 `.github/workflows/refresh.yml` does the fetch and the build every Monday, and keeps the result as a download. It publishes nothing.

@@ -178,6 +178,8 @@ const route=e=>{const o0=open,first=!e;
   if(!first){if(open<0){scrollTo(0,homeY);$('head'+o0)?.focus({preventScroll:true})}else{scrollTo(0,0);$('back').focus({preventScroll:true})}}};
  if(!first&&!aside()&&document.startViewTransition&&!matchMedia('(prefers-reduced-motion:reduce)').matches)document.startViewTransition(go);else go()};
 addEventListener('keydown',e=>{if(e.key!='Escape')return;untip();if(open>=0)location.hash='all'});
+// The reading list sits beside the title on wide screens and below the headlines on the rest.
+const narrow=matchMedia('(max-width:1399px)'),shelve=()=>narrow.matches?document.querySelector('main .foot').before($('reading')):$('intro').append($('reading'));narrow.addEventListener('change',shelve);shelve();
 addEventListener('hashchange',route);let W=innerWidth;addEventListener('resize',()=>{if(innerWidth!=W){W=innerWidth;draw()}});
 document.fonts?.ready.then(draw);route();if(aside())document.getElementById(location.hash.slice(1))?.scrollIntoView();
 }

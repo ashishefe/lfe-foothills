@@ -22,6 +22,25 @@ body { font-size: 16px; line-height: 1.55; font-variant-numeric: tabular-nums; o
 .lede a, .sub a, .prose a, .sources a, .more a { color: var(--accent); text-underline-offset: 3px; }
 .stale-banner { margin: 14px 0 0; padding: 10px 14px; border-left: 2px solid var(--accent); background: var(--panel); max-width: 62ch; }
 
+/* The month's reading: beside the title on wide screens, below the headlines on the rest (foothills.js moves it) */
+.reading h2 { font-size: 15px; font-weight: 600; line-height: 1.35; letter-spacing: 0; max-width: none; margin: 0 0 3px; }
+.reading ul { list-style: none; margin: 0; padding: 0; }
+.reading li { font-size: 14px; line-height: 1.3; margin: 0; padding: 2.5px 0; text-wrap: pretty; }
+.reading a { margin-right: 4px; color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.reading span { color: var(--muted); font-size: 13px; }
+@media (min-width: 1400px) {
+  .mast { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 500px); column-gap: 36px; align-items: start; }
+  .mast > * { grid-column: 1; }
+  .mast .reading { grid-column: 2; grid-row: 1 / span 4; border-left: 1px solid var(--hairline); padding-left: 24px; margin-top: 2px; }
+}
+@media (max-width: 1399px) {
+  main > .reading { width: var(--site-w); margin: 34px auto 0; border-top: 1px solid var(--hairline); padding-top: 22px; }
+  .reading h2 { font-size: 18px; }
+  .reading li { font-size: 16px; padding: 7px 0; }
+  .reading span { font-size: 14.5px; }
+}
+#intro[hidden] ~ main > .reading { display: none; }
+
 /* The date bar takes over from the topic bar as the thing that sticks. */
 .topic-bar { position: static; }
 .topic-bar nav { flex-wrap: wrap; row-gap: 2px; }
