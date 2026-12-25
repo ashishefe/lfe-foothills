@@ -1,0 +1,67 @@
+# Fetches the figures and builds the page every Monday. It publishes nothing: the built page and its data
+# are kept as a download on the run. A run goes red if any source failed, so GitHub sends an email.
+name: Weekly refresh
+on:
+  schedule:
+    - cron: '0 4 * * 1'   # Mondays, 09:30 in India, half an hour before LFE's own weekly job
+  workflow_dispatch:
+    inputs:
+      accept:
+        description: 'Measures whose odd-looking new figures are real, such as pov,life'
+        default: ''
+      fresh:
+        description: 'Start without the last good figures'
+        type: boolean
+        default: false
+permissions:
+  contents: read
+  actions: read
+concurrency: refresh
+defaults:
+  run:
+    shell: bash   # stops at the first failure, also inside a pipe
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Bring back the last good figures
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FRESH: ${{ inputs.fresh }}
+        run: |
+          if [ "$FRESH" = true ]; then echo 'Starting fresh, as asked'; exit 0; fi
+          ids=$(gh run list --workflow refresh.yml --status completed --limit 20 --json databaseId --jq '.[].databaseId')
+          if [ -z "$ids" ]; then echo 'First run: no earlier figures'; exit 0; fi
+          for id in $ids; do
+            if gh run download "$id" --name foothills-data --dir data; then echo "From run $id"; exit 0; fi
+          done
+          echo 'No earlier figures found. If that is expected, run this by hand with "fresh" ticked.'; exit 1
+      - name: Fetch
+        id: fetch
+        env:
+          ACCEPT: ${{ inputs.accept }}
+        run: |
+          rc=0
+          python3 scripts/fetch_data.py "--accept=$ACCEPT" || rc=$?
+          echo "rc=$rc" >> "$GITHUB_OUTPUT"
+          [ "$rc" = 0 ] || [ "$rc" = 2 ]
+      - name: Build
+        run: python3 scripts/build_page.py | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: foothills-data
+          path: data
+          if-no-files-found: error
+          retention-days: 90
+      - uses: actions/upload-artifact@v4
+        with:
+          name: foothills-site
+          path: site
+          retention-days: 90
+      - name: Say so if a source failed
+        if: steps.fetch.outputs.rc == '2'
+        run: |
+          echo 'Some sources failed. Their last good figures were kept and are flagged on the page.'
+          exit 1

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Foothills</title>
+  <meta name="description" content="What the run-up to artificial general intelligence looks like, in 32 measures: what AI can do, what feeds it, energy, work, who holds it, human life and the planet.">
+  <script src="../../assets/lfe-theme.js"></script>
+  <link rel="stylesheet" href="../../assets/lfe.css">
+  <link rel="stylesheet" href="../../assets/lfe-topics.css">
+  <link rel="stylesheet" href="foothills.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-bar"><div class="bar-inner">
+    <a class="wordmark" href="../../index.html">Learn For Everybody</a>
+    <nav aria-label="Topics"><a href="../../econofai/index.html">Economics of AI</a><a href="../../power/index.html">Power</a><a href="../../chips/index.html">Chips</a><a href="../../minds/index.html">Minds</a></nav>
+    <button class="theme-toggle icon-toggle" id="themeToggle" type="button" aria-label="Dark mode"><span aria-hidden="true">◐</span><span class="tip" id="themeLabel" aria-hidden="true">Dark mode</span></button>
+  </div></header>
+  <div class="topic-bar"><div class="bar-inner"><a class="topic-name" href="../index.html">Experiments</a><nav aria-label="Experiments"><a href="../index.html">All experiments</a><a href="index.html" aria-current="page">Foothills</a><a href="../india-economy/index.html">India economy</a><a href="../india-development/index.html">India development</a><a href="../intelligence-explosion/index.html">Intelligence explosion</a><a href="../run-with-it/index.html">Run with it</a></nav></div></div>
+
+  <header class="shell mast" id="intro">
+    <h1>What does the run-up to AGI look like?</h1>
+    <p class="intro"><strong>AI is racing ahead. The gains for people and the planet are not keeping pace yet.</strong><br>Updated {{updated}}.</p>
+    <p class="lede">AGI, artificial general intelligence, is AI that can do most of what people can do with their minds. This page follows the approach to it in 32 measures, in seven groups. Choose a headline to see its charts, or drag the date to move every chart at once. <a href="#about">What this is and who wrote it</a>.</p>
+  </header>
+  <div class="shell"><p class="stale-banner" id="staleBanner" hidden></p></div>
+
+  <div class="time" id="dash"><div class="shell">
+    <output class="when" id="when" for="slide"></output>
+    <input id="slide" type="range" step="any" aria-label="Date shown on every chart">
+    <button id="play" type="button">Play from the start</button><button id="now" type="button">Back to latest</button>
+    <div class="rng" role="group" aria-label="Years shown"><button type="button" data-r="2005">Since 2005</button><button type="button" data-r="2019">Since 2019</button><button type="button" data-r="2022.75">Since ChatGPT</button></div>
+  </div></div>
+
+  <main id="main">
+    <div class="shell" id="v-table"><noscript><p>The charts need JavaScript. The sources below do not.</p></noscript></div>
+
+    <div class="shell foot">
+      <section class="prose" id="about" aria-labelledby="about-h">
+        <h2 id="about-h">What this is</h2>
+        <p>Foothills is a project by Ashish Kulkarni on two questions: what does the run-up to AGI look like, and what should it look like? The name comes from Demis Hassabis of Google DeepMind, who said in May 2026 that we are in <a href="https://www.semafor.com/article/05/20/2026/google-exec-demis-hassabis-predicts-were-at-the-foothills-of-the-singularity">the foothills of the singularity</a>.</p>
+        <p><strong>Our 2035 target.</strong> The energy headline measures the world against 4,000 kWh of clean electricity a person by 2035. No government or agency set that number. We did, as a stretch: getting there would take nearly twice the pace the world has managed since {{since}}. We watch clean energy closely because so much else on this page depends on having plenty of it.</p>
+        <p><strong>Who wrote it.</strong> Ashish Kulkarni asked the questions, set the target and made the decisions. Claude, which Anthropic makes, wrote the code and drafted the words. Some measures here cover Anthropic itself: its sales and its models’ test scores, including the best freelance score.</p>
+        <p><strong>Every headline can be wrong.</strong> Each one says what would change our mind. The figures inside the headlines update from the data. When new figures no longer fit the words around them, the page marks that headline as under review until a person rewrites it.</p>
+      </section>
+
+      <section class="prose" id="left-out" aria-labelledby="left-out-h">
+        <h2 id="left-out-h">What we left out, and why</h2>
+        <p><strong>Cause.</strong> Nothing here shows that AI caused a change in work, health, incomes, forests or emissions. Workers’ share of output, for one, was falling long before AI. And most of the world figures run one to three years behind.</p>
+        <p><strong>Safety testing.</strong> We would like to show how many new AI systems are tested by outsiders before release. We found nobody who counts it.</p>
+        <p><strong>Work outside the United States.</strong> Four of the five work measures cover only the US, because that is where we found frequent, free figures.</p>
+        <p><strong>Margins of error.</strong> Several figures are estimates with wide ranges, above all computing power, task length and healthy years. The charts show only the middle estimate.</p>
+        <p><strong>Forecasts.</strong> We show no forecasts of when AGI arrives. Two figures look past the measurements, and both are labelled: the World Bank’s estimate of the Prosperity Gap for its latest years, and our sum of where clean electricity goes at the recent pace.</p>
+      </section>
+
+      <section class="sources" id="sources" aria-labelledby="sources-h">
+        <h2 id="sources-h">Where the numbers come from</h2>
+        <p>A script fetches the figures from the sources below and rebuilds the page. {{typed}} If a source fails, the page keeps its last good figure and says so. The data stays under its publishers’ terms, listed in the last column.</p>
+        <table class="src-table"><thead><tr><th scope="col">Source</th><th scope="col">What we take</th><th scope="col">Latest data</th><th scope="col">Terms</th></tr></thead><tbody>
+{{sources}}
+        </tbody></table>
+      </section>
+
+      <section class="prose" id="thanks" aria-labelledby="thanks-h">
+        <h2 id="thanks-h">With thanks to the Singularity Index</h2>
+        <p>This dashboard borrows from the <a href="https://singularity-index.org/">Singularity Index</a>, made by Will DePue. We have benefited from his website: from its plain design, from the date that moves across every chart at once, and from its careful list of measures and their sources.</p>
+        <p>In a similar spirit of openness, our code is available under the MIT licence: <a href="https://github.com/ashishefe/lfe-foothills">github.com/ashishefe/lfe-foothills</a>. The <a href="https://github.com/macrogrants/singularity-index">Singularity Index repository</a> showed no licence on 24 December 2026, so we used its ideas, not its files or text.</p>
+        <p><strong>And to Bruce L. Lambert</strong> of Northwestern University, whose <a href="https://x.com/bruce_lambert/status/2136116345775219124">post on life expectancy</a> gave us the idea of watching death rates at fixed ages, and of asking what a life expectancy of 152 would take. We recalculated the figures from CDC data, and any errors are ours.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="shell sketch-footer">
+    <div><span>Built by Ashish Kulkarni. Built to be argued with.</span><nav aria-label="Footer"><a href="https://econforeverybody.com/">Blog ↗</a><a href="mailto:ashish@econforeverybody.com">Email me</a></nav></div>
+    <p>Data fetched {{fetched}} UTC.</p>
+  </footer>
+  <script type="application/json" id="data">{{data}}</script>
+  <script src="foothills.js"></script>
+  <script>
+    // If the refresh stops, say so: compare the fetch time with the reader's clock.
+    (function () {
+      var days = (Date.now() - new Date("{{iso}}").getTime()) / 86400000;
+      if (days > 9) {
+        var b = document.getElementById("staleBanner");
+        b.textContent = "These numbers were last fetched " + Math.floor(days) + " days ago. The weekly update may have stopped.";
+        b.hidden = false;
+      }
+    })();
+  </script>
+</body>
+</html>

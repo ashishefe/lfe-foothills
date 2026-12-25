@@ -1,0 +1,6 @@
+data/
+cache/
+site/experiments/foothills/index.html
+.DS_Store
+__pycache__/
+*.part
