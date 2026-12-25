@@ -41,7 +41,8 @@ body { font-size: 16px; line-height: 1.55; font-variant-numeric: tabular-nums; o
 
 /* What to do, right above the things to do it to */
 .do { margin: 0; padding-top: 18px; color: var(--muted); }
-.do b { font-size: 18px; font-weight: 600; color: var(--accent); }
+.do b { font-size: 17px; font-weight: 600; color: var(--ink); }
+.do em { font-style: normal; color: var(--accent); }
 .do + .key { padding-top: 4px; }
 .touch { display: none; }
 @media (hover: none) { .mouse { display: none; } .touch { display: inline; } }
